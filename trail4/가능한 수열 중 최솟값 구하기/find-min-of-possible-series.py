@@ -31,23 +31,23 @@ def dfs(total):
     # if len(total) >= n:
     #     return
     possible = False
-    if len(total) >= n:
+    if len(total) == n:
         possible = sequence(total)
-        if possible:
-            import sys
-            # print(total)
-            for t in total:
-                print(t, end='')
+        # if possible:
 
-            sys.exit()
+
+        print(''.join(map(str,total)))
+        return possible
+        # sys.exit()
 
         return possible
 
     for i in range(4,7):
         total.append(i)
-        if sequence(total):
+        possible = sequence(total)
+        if possible:
             if dfs(total):
-                return
+                return possible
         total.pop()
 
     return possible
