@@ -1,59 +1,61 @@
 import sys
-sys.setrecursionlimit(10_000)
-
+sys.setrecursionlimit(10**6)
 n, m = map(int, input().split())
 grid = [list(map(int, input().split())) for _ in range(n)]
 
 # Please write your code here.
 
-###### k 1~100 까지 완전 탐색
-###### 각 K 마다 안전영역 수 확인
-###### K 이하인 집은 visited
-###### 남아있는 집들 dfs로 다 visited로 만들고 dfs가 끝나면 count += 1
+# k 이하 집들은 전부 물에 잠김.
+# 각 K에 따른 안전 영역 개수
+# 
+
+
+max_area = 0
+min_k = 100
+
 
 block = [
-    (0,1),
-    (0,-1),
     (1,0),
-    (-1,0)
-
+    (-1,0),
+    (0,1),
+    (0,-1)
 ]
+
 def dfs(r,c):
-
-
-    visited[r][c] = True
-
-    if grid[r][c] <= k:
+    if visited[r][c] == True:
         return
+    
+    visited[r][c] = True
+    
+    for dr, dc in block:
+        nr, nc = r+dr, c+dc
 
-    for dx, dy in block:
-        if 0 <= r+dx < n and 0 <= c+dy < m:
-            if not visited[r+dx][c+dy]:
-                dfs(r+dx, c+dy)
+        if 0<=nr<n and 0<=nc<m and not visited[nr][nc] and grid[nr][nc] > k:
+            dfs(nr,nc)
+            visited[nr][nc] = True
     
 
-max_count = 0
-min_k =1
-
-
-
-
-for k in range(1,101):
+for k in range(1, 101):
+    area = 0
     visited = [[False] * m for _ in range(n)]
-    
-    for i in range(n):
-        for j in range(m):
-            if grid[i][j] <= k:
-                visited[i][j]=True
-    count = 0
-    for i in range(n):
-        for j in range(m):
-            if not visited[i][j]:
-                dfs(i,j)
-                count += 1
-    
-    if max_count < count:
-        max_count = count
-        min_k = k
 
-print(min_k, max_count)
+    for r in range(n):
+        for c in range(m):
+
+            if grid[r][c] <= k:
+                visited[r][c] = True
+            
+            if grid[r][c] > k and not visited[r][c]:
+                dfs(r, c)
+                area += 1
+    
+    if max_area < area:
+        max_area = max(max_area, area)
+        min_k = k
+    elif max_area == area:
+        min_k = min(min_k, k) 
+
+if max_area == 0:
+    print(1, 0)
+else:
+    print(min_k, max_area)
