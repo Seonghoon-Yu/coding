@@ -2,7 +2,69 @@ n = int(input())
 grid = [list(input()) for _ in range(n)]
 
 # Please write your code here.
+'''
+DFS + 맨해튼 거리 풀이
+'''
 
+
+def menhaten(sr,sc,er,ec,seq):
+
+    dist = 0
+
+    prev_r, prev_c = sr, sc
+
+    for coin, r, c in seq:
+        dist += abs(r-prev_r) + abs(c-prev_c)
+        prev_r, prev_c = r, c
+    
+    dist += abs(er-prev_r) + abs(ec-prev_c)
+
+    return dist
+answer = 1000
+def dfs(index, total):
+    global answer
+    if len(coins) < 3:
+        return 
+
+    if len(total) == 3:
+        # print(total)
+        dist = menhaten(sr,sc,er,ec,total)
+        answer = min(answer, dist)
+        ########### [1,2,3] # 이 순서로 벙문
+        return
+
+    for i in range(index, len(coins)):
+        coin, r, c = coins[i]
+        total.append((coin,r,c))
+        dfs(i+1, total)
+        total.pop()
+
+
+coins = []
+for r in range(n):
+    for c in range(n):
+        if grid[r][c] == 'S':
+            sr, sc = r, c
+        if grid[r][c] == 'E':
+            er, ec = r, c
+        if grid[r][c].isdigit():
+            coins.append((int(grid[r][c]), r, c))
+
+
+coins.sort()
+# print(coins)
+dfs(0,[])
+
+if len(coins) < 3:
+    print(-1)
+else:
+    print(answer)
+
+
+'''
+BFS 풀이
+'''
+'''
 # 시작점에서 출발하여 최소 3개 동전 수집하여 도착점.
 # 동전은 번호가 증가하는 순서대로 수집.
 # 지나가도 동준 수집 안해도되고 같은 위치 2번 이상 ㅣ나가는것도 허용
@@ -79,3 +141,4 @@ def bfs(r,c):
 
 dist = bfs(*start)
 print(dist)
+'''
