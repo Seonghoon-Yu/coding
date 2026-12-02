@@ -7,27 +7,17 @@ sequence = list(map(int, input().split()))
 
 
 ## dp 배열 정의
+inc = [1] * n
+dec = [1] * n
 
-# 어디부터 감소하는지가 key ..?
-
-dp = [[1] * 2 for _ in range(n)]
-dp[0][0] = 1
-dp[0][1] = 1
 
 for i in range(n):
     for j in range(i):
-        
         if sequence[i] > sequence[j]:
-            dp[i][0] = max(dp[i][0], dp[j][0] + 1)
-        if sequence[i] < sequence[j]:
-            dp[i][1] = max(dp[i][1], dp[j][1] + 1)
+            inc[i] = max(inc[i], inc[j]+1)
+        elif sequence[i] < sequence[j]:
+            dec[i] = max(dec[i], inc[j]+1, dec[j]+1)
 
-        dp[i][1] = max(dp[i][0], dp[i][1])
-
-answer = 0
-for i in range(n):
-    for j in range(2):
-        c = dp[i][j]
-        answer = max(answer, c)
-
+answer = max(max(inc), max(dec))
 print(answer)
+
