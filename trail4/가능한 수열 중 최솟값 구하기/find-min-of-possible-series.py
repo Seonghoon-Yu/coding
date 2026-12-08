@@ -1,54 +1,32 @@
 n = int(input())
 
 # Please write your code here.
+## 가능한 수열 중 최솟값 구하기
 
+## 길이가 N인 수열을 세 개의 숫자 4, 5, 6 으로만 구성.
+## 길이가 N인 가능한 수열 중 앞에서부터 읽었을 때 사전순으로 가장 앞선 수열을 출력
 
-## 임의의 길이를 갖는 두 개의 인접한 연속 부분 수열이 동일한 경우, 불가능한 수열.
+def exist(seq):
 
-
-######## 똑같은게 두개?
-## 인접한 연속한게 주어짐.
-
-
-## 뒤에서부터 size를 늘려가면서 check
-
-
-# while i < n:
-
-# 수열 생성
-
-def sequence(seq):
-    possible = True
-    for size in range(1, len(seq) // 2 +1):
-        for i in range(len(seq)-size):
+    for i in range(len(seq)):
+        for size in range(1, len(seq)//2+1):
             if seq[i:i+size] == seq[i+size:i+size+size]:
-                possible = False
-                return possible
-    
-    return possible
+                return True
 
+    return False ####### 중복수열이 없으면 False
+
+import sys
 def dfs(total):
-    # if len(total) >= n:
-    #     return
-    possible = False
     if len(total) == n:
-        possible = sequence(total)
-        # if possible:
+        for t in total:
+            print(t, end='')
+        exit()
 
 
-        print(''.join(map(str,total)))
-        return possible
-        # sys.exit()
-
-        return possible
-
-    for i in range(4,7):
+    for i in range(4, 7):
         total.append(i)
-        possible = sequence(total)
-        if possible:
-            if dfs(total):
-                return possible
+        if not exist(total):
+            dfs(total)
         total.pop()
 
-    return possible
 dfs([])
