@@ -6,18 +6,24 @@ p = [job[2] for job in jobs]
 
 # Please write your code here.
 
-# N개 알바 정보
-# 적절히 알바 선택하여 겹치지 않게 얻을 수 있는 돈 최대.
+'''
+N개의 알바 정보,
+적절하게 알바를 선택하여 일하는 기간이 겹치지 않게 하면서 얻을 수 있는 돈이 최대
+동시에 2개이상 알바 불가능,
+'''
 
-## dp에 돈으로 기록
-dp = [0] * n
-for i in range(n):
-    dp[i] = p[i]
+lines = [(s1, e1, p1) for s1, e1, p1 in zip(s,e,p)]
+
+## dp 배열 정의
+dp = p[:]
+# dp[0] = p[:]
 
 for i in range(n):
-    for j in range(n):
+    for j in range(i):
         if e[j] < s[i]:
-            dp[i] = max(dp[i], dp[j]+p[i])
+            dp[i] = max(dp[j]+p[i], dp[i])
+        # else:
+        #     dp[i] = s[i]
+
 
 print(max(dp))
-# print(dp)
