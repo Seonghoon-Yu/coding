@@ -3,16 +3,21 @@ arr = list(map(int, input().split()))
 
 # Please write your code here.
 
-### DP 배열 정의
+
+## dp 배열 정의
 dp = [-1] * n
+
+## 초깃값
 dp[0] = 0
 
-## 점화식
+
 for i in range(n):
     for j in range(i):
-        if dp[j] != -1:
-            if i-j <= arr[j]:
-                dp[i] = max(dp[i], dp[j]+1)
+        if arr[j] == 0:
+            continue
+        if dp[j] == -1:
+            continue
+        if arr[j] + j >= i:
+            dp[i] = max(dp[j]+1, dp[i])
 
-# print(dp)
 print(max(dp))
