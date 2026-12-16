@@ -4,18 +4,18 @@ weights, values = list(w), list(v)
 
 # Please write your code here.
 
-## 합이 M을 넘지 않도록 하면서 가치의 합은 최대.
+'''
+N개의 보석 정보
+각 보석을 최대 한번씩만 선택하여 무게의 합이 M을 넘지 않고 가치의 합은 최대
+'''
 
-
-dp = [-1] * (m+1)
+INF = float('inf')
+dp = [-INF] * (m+1)
 dp[0] = 0
 
+for j, weight in enumerate(weights):
+    for i in range(m, weight-1, -1):
+        if dp[i-weight] != -INF:
+            dp[i] = max(dp[i-weight] + values[j], dp[i])
 
-for j, w in enumerate(weights):
-    for i in range(m, w-1, -1):
-        dp[i] = max(dp[i-w]+values[j], dp[i])
-
-# if dp[m] != -1:
 print(max(dp))
-# else:
-#     print(max(dp))
