@@ -3,19 +3,39 @@ coins = list(map(int, input().split()))
 
 # Please write your code here.
 
-## dp[i] = i원을 만들기 위해 필요한 최소 동전 개수
-## 
 
+'''
+N개의 동전의 종류가 주어졌을 때, 금액 m을 거슬러 주기 위해 필요한 최소 동전의 수
+여러번 사용 가능
+
+1, 4, 5 -> 8
+dp =
+
+for i in range(m):
+    for coin in coins:
+        if dp[i-coin]:
+            dp[i] = min(
+                    dp[i],
+                    dp[i-coin] + 1
+                    )
+        
+'''
 INF = float('inf')
 dp = [INF] * (m+1)
-dp[0] = 0 ## 0원은 0
+dp[0] = 0
 
-for i in range(1, m+1):
-    for coin in coins: ## i번 동전을 만들기 위해서 coin을 하나씩 꺼냄.
-        if i >= coin: ## i가 coin 보다 크다면
-            dp[i] = min(dp[i], dp[i-coin]+1) # coin 을 뺀거에서 +1
+for i in range(1,m+1):
+    for coin in coins:
+        if i - coin < 0:
+            continue
+        if dp[i-coin] == INF:
+            continue
+        
+        dp[i] = min(dp[i], dp[i-coin]+1)
 
-if dp[-1] == INF:
+if dp[m] == INF:
     print(-1)
 else:
-    print(dp[-1])
+    print(dp[m])
+
+
